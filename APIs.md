@@ -106,3 +106,45 @@ Response:
 ```
 OK
 ```
+
+
+##Get new danmaku from a channel
+
+###URL
+```
+/api/v1/channels/<cname>/danmaku
+```
+###Method
+POST
+###Authorized
+true(if sub_passwd of channel is set)
+###Request Params
+| Key | Force | Type | Comments |
+| --- |:-----:|:----:|:--------|
+| cname | true | string | Channel name(in url) |
+
+###Response Params
+| :text | true | string | text to post |
+| :style | false | string | color of this danmaku , values are only avaliable in ["blue","white","red","yellow","cyan","green","purple","black"], default value is white |
+| :position | false | string | where to show the danmaku , values are only avaliable in ["top","buttom","fly"], default value is fly |
+###Example
+Request:
+```
+GET /api/v1/channels/hello/danmaku HTTP 1.1
+X-GDANMAKU-AUTH-KEY: hello
+```
+Response:
+```
+[
+{
+"text":"ni hao",
+"style":"white",
+"position":"fly"
+},
+{
+"text":"hello how are you",
+"style":"white",
+"position":"fly"
+}
+]
+```
