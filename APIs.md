@@ -1,5 +1,6 @@
 # GDanmaku Server APIs Reference
 all response is encode as json.
+auth by set http header X-GDANMAKU-AUTH-KEY to key.
 ##Get exist APIs list
 
 ###URL
@@ -47,8 +48,8 @@ json/form
 | name | true | string | Channel name |
 | desc | true | string | the password for user|
 | ttl | true | integer | time to use this channel (in hours) |
-| sub_password | true | string | password for danmaQ to get danmakus from server |
-| pub_password | false | string | password for user to post new danmakus to server |
+| sub_passwd | true | string | password for danmaQ to get danmakus from server |
+| pub_passwd | false | string | password for user to post new danmakus to server |
 ###Response Params
 | Key | Force | Type | Comments |
 | --- |:-----:|:----:|:--------|
@@ -61,10 +62,47 @@ POST /api/v1/channels HTTP 1.1
 "name":"hello",
 "desc":"hellooooo",
 "ttl":"2",
-"sub_password":"hello"
+"sub_passwd":"hello"
 }
 ```
 Response:
 ```
 {"url":"/channel/hello"}
+```
+
+##Post new danmaku to channel
+
+###URL
+```
+/api/v1/channels/<cname>/danmaku
+```
+###Method
+POST
+###Authorized
+true(if pub_passwd of channel is set)
+###Request Type
+json/form
+###Request Params
+| Key | Force | Type | Comments |
+| --- |:-----:|:----:|:--------|
+| cname | true | string | Channel name(in url) |
+| text | true | string | text to post |
+| style | false | string | color of this danmaku , values are only avaliable in ["blue","white","red","yellow","cyan","green","purple","black"], default value is white |
+| position | false | string | where to show the danmaku , values are only avaliable in ["top","buttom","fly"], default value is fly |
+###Response
+
+###Example
+Request:
+```
+POST /api/v1/channels/hello/danmaku HTTP 1.1
+X-GDANMAKU-AUTH-KEY: hello
+{
+"text":"ni hao",
+"style":"white",
+"position":"fly"
+}
+```
+Response:
+```
+OK
 ```
