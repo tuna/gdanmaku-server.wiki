@@ -1,3 +1,4 @@
+[TOC]
 #WeChat Interface
 gdanmaku-server provides a integrated wechat interface to help user easily integrate post danmaku function in their own wechat public platform.
 ##How to use it in your self-service gdanmaku-server
