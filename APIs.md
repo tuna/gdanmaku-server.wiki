@@ -1,6 +1,6 @@
 # GDanmaku Server APIs Reference
 All responses are encoded in JSON.
-Authentication can be done by setting the http header `X-GDANMAKU-AUTH-KEY` to the key.
+Authentication can be done by setting the HTTP header `X-GDANMAKU-AUTH-KEY` to the key.
 ##Get a list of existing APIs
 
 ###URL
